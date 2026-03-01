@@ -54,3 +54,38 @@ $ rm -rf .git # удалили подпапку .git
 -   GitHub — платформа, которая работает с Git и упрощает командное взаимодействие.
 -   Кроме GitHub, существуют и другие подобные платформы, например GitLab, Bitbucket и так далее.
 -   Git — это консольный инструмент для работы с локальными и удалёнными репозиториями. Он не связан напрямую ни с одной из платформ и развивается отдельно от них.
+
+#### Связывание локального репозитория с удаленным
+Вначале создается одноименный (по имени директории чтобы не запутаться) удаленный репозиторий. Затем выполняется связывание локального и удаленного репозиториев, строка с командой для связывания появляется подсказкой после создания удаленного репозитория на **github.com**.
+``` BASH
+git remote add origin git@github.com:USER/PROJECT 
+```
+Проверка успешности выполнения связывания:
+**git remote -v**  :
+``` bash
+git remote -v
+origin  git@github.com:USER/PROJECT  (fetch)  
+origin  git@github.com:USER/PROJECT  (push)  
+```
+#### Отправить изменения на удалённый репозиторий — `git push`
+`git push` при первом выполнении выдаст:
+```
+fatal: The current branch master has no upstream branch.  
+To push the current branch and set the remote as upstream, use  
+   git push --set-upstream origin master  
+To have this happen automatically for branches without a tracking  
+upstream, see 'push.autoSetupRemote' in 'git help config'.  
+```  
+Необходимо первый раз выполнить указание какая основная ветка с помощью ключа `-u` и указания основной ветки `origin master`:
+```
+$ git push -u origin master    
+Перечисление объектов: 3, готово.  
+Подсчет объектов: 100% (3/3), готово.  
+При сжатии изменений используется до 8 потоков  
+Сжатие объектов: 100% (2/2), готово.  
+Запись объектов: 100% (3/3), 2.26 КиБ | 2.26 МиБ/с, готово.  
+Всего 3 (изменений 0), повторно использовано 0 (изменений 0), повторно использовано пакетов 0  
+To github.com:oleshey/cheat_sheet.git  
+* [new branch]      master -> master  
+branch 'master' set up to track 'origin/master'.
+```
